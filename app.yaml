@@ -1,0 +1,26 @@
+command:
+  - "python"
+  - "-m"
+  - "uvicorn"
+  - "main:app"
+  - "--host"
+  - "0.0.0.0"
+  - "--port"
+  - "8000"
+  - "--app-dir"
+  - "backend"
+
+env:
+  - name: "ENVIRONMENT"
+    value: "production"
+  - name: "WAREHOUSE_ID"
+    valueFrom: "warehouse"
+  - name: "ALLOWED_CATALOGS"
+    value: ""
+
+resources:
+  - name: "warehouse"
+    description: "Serverless SQL warehouse used for information_schema reads and ALTER TABLE writes."
+    sql_warehouse:
+      id: ""
+      permission: "CAN_USE"

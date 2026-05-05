@@ -1,0 +1,19 @@
+[project]
+name = "uc-metadata-editor"
+version = "0.1.0"
+description = "Reusable Databricks App template for editing Unity Catalog metadata."
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Will Scalioni" }]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["tests"]
